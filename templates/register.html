@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Register - TamperDetect{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-panel">
+        <div class="auth-copy">
+            <span class="page-kicker">Create Account</span>
+            <h1>Start using TamperDetect</h1>
+            <p>Expose what’s hidden. Sign up today to analyze image authenticity.</p>
+        </div>
+
+        <form class="auth-form" method="POST" action="{{ url_for('register') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h2>Register</h2>
+            {% if error %}
+                <div class="form-alert">{{ error }}</div>
+            {% endif %}
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" minlength="8" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Login instead</a></p>
+        </form>
+    </div>
+</section>
+{% endblock %}

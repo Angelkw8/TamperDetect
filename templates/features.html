@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Features - TamperDetect{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-split">
+    <div class="container">
+        <div>
+            <span class="page-kicker">Image Forensics Toolkit</span>
+            <h1>Features built for clear tampering evidence</h1>
+            <p>From upload to visual mask, TamperDetect turns complex AI analysis into results that are easy to inspect, explain, and compare.</p>
+        </div>
+        <div class="page-header-panel">
+            <strong>Core Output</strong>
+            <span>Original image + highlighted suspicious regions + confidence score</span>
+        </div>
+    </div>
+</section>
+
+<section class="container features-detailed">
+    <div class="section-heading">
+        <span>What You Get</span>
+        <h2>A cleaner workflow for image verification</h2>
+        <p>Each feature supports a practical forensic task: spotting suspicious areas, understanding the result, and keeping the process simple.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <h3>Pixel-Level Detection</h3>
+            <p>Semantic segmentation highlights the exact regions that appear manipulated instead of giving only a simple yes-or-no answer.</p>
+            <ul class="feature-list">
+                <li>Precise region identification</li>
+                <li>Visual mask over the image</li>
+                <li>Useful for review and reporting</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Fast Review Flow</h3>
+            <p>The interface is designed for quick checks, so users can upload, analyze, and review the result without a complicated setup.</p>
+            <ul class="feature-list">
+                <li>Simple browser upload</li>
+                <li>Immediate result preview</li>
+                <li>Lightweight Flask workflow</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h4m0-18v18m0-18l10-3v18l-10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Deep Learning Ready</h3>
+            <p>The project is organized around computer vision and deep learning techniques suited to image manipulation detection.</p>
+            <ul class="feature-list">
+                <li>Semantic segmentation approach</li>
+                <li>Computer vision focused</li>
+                <li>Ready for model integration</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Multi-Format Support</h3>
+            <p>Common image formats are accepted, making it easy to test screenshots, photos, and shared media files.</p>
+            <ul class="feature-list">
+                <li>JPG, JPEG, PNG, and TIFF support</li>
+                <li>Up to 10MB files</li>
+                <li>Filename sanitization</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Confidence Scoring</h3>
+            <p>Results include a confidence value so users can understand how strongly the system flags the uploaded image.</p>
+            <ul class="feature-list">
+                <li>Clear percentage-style feedback</li>
+                <li>Supports human judgement</li>
+                <li>Pairs with visual evidence</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm0-11V7a2 2 0 012-2h4a2 2 0 012 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Controlled Uploads</h3>
+            <p>The upload flow keeps file handling controlled and gives the project a clean foundation for secure processing improvements.</p>
+            <ul class="feature-list">
+                <li>Restricted file types</li>
+                <li>Upload size limit</li>
+                <li>Safer filename handling</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

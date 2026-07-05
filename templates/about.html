@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}About - TamperDetect{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-split">
+    <div class="container">
+        <div>
+            <span class="page-kicker">About the Project</span>
+            <h1>Making image tampering detection easier to explore</h1>
+            <p>TamperDetect is a Final Year Project that combines a Flask web app with deep learning concepts for digital image forensics.</p>
+        </div>
+        <div class="page-header-panel">
+            <strong>Project Focus</strong>
+            <span>AI-assisted image tampering detection using semantic segmentation.</span>
+        </div>
+    </div>
+</section>
+
+<section class="container about-content">
+    <div class="about-story">
+        <div class="section-heading align-left">
+            <span>Purpose</span>
+            <h2>Why this project matters</h2>
+        </div>
+        <p>Digital image manipulation has become increasingly realistic, making edited images difficult to identify through visual inspection alone.</p>
+        <p>TamperDetect helps users identify potentially manipulated areas within an image using AI-powered analysis. With clear visual results and confidence feedback, users can review the evidence and make their own judgment with greater confidence.</p>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <div class="card-icon">01</div>
+            <h3>Mission</h3>
+            <p>Provide a practical web-based demonstration for detecting possible image manipulation using AI-assisted analysis.</p>
+        </div>
+
+        <div class="about-card">
+            <div class="card-icon">02</div>
+            <h3>Research Direction</h3>
+            <p>Focus on semantic segmentation, computer vision, and result visualization for advanced digital image forensics.</p>
+        </div>
+
+        <div class="about-card">
+            <div class="card-icon">03</div>
+            <h3>User Experience</h3>
+            <p>Keep the interface direct and readable so users can focus on the image, the highlighted areas, and the confidence score.</p>
+        </div>
+    </div>
+
+    <div class="tech-stack-section">
+        <div class="section-heading align-left">
+            <span>Build</span>
+            <h2>Technology Stack</h2>
+        </div>
+        <div class="tech-stack-grid">
+            <div class="tech-item">
+                <h4>Backend</h4>
+                <ul>
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>REST-style JSON endpoints</li>
+                </ul>
+            </div>
+            <div class="tech-item">
+                <h4>Frontend</h4>
+                <ul>
+                    <li>HTML5 templates</li>
+                    <li>CSS3 responsive layout</li>
+                    <li>JavaScript upload handling</li>
+                </ul>
+            </div>
+            <div class="tech-item">
+                <h4>AI/ML</h4>
+                <ul>
+                    <li>Semantic segmentation</li>
+                    <li>Deep learning</li>
+                    <li>Computer vision</li>
+                </ul>
+            </div>
+            <div class="tech-item">
+                <h4>Application Flow</h4>
+                <ul>
+                    <li>Image validation</li>
+                    <li>Secure filename handling</li>
+                    <li>Result visualization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <div class="section-heading align-left">
+            <span>Strengths</span>
+            <h2>What the app is designed to do well</h2>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-number">AI</div>
+                <p><strong>Focused Analysis</strong> - Built around deep learning concepts for image verification.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-number">UX</div>
+                <p><strong>Readable Results</strong> - Shows original and detected views with a concise message.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-number">10MB</div>
+                <p><strong>Controlled Uploads</strong> - Limits file size and accepts common image formats.</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-number">FYP</div>
+                <p><strong>Expandable Base</strong> - Structured so the AI model can be improved over time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

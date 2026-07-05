@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works - TamperDetect{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-split">
+    <div class="container">
+        <div>
+            <span class="page-kicker">Detection Flow</span>
+            <h1>From raw image to forensic clue map</h1>
+            <p>The system guides each image through validation, preparation, AI analysis, and a visual result that highlights suspicious regions.</p>
+        </div>
+        <div class="page-header-panel">
+            <strong>6 Steps</strong>
+            <span>Upload, prepare, analyze, segment, visualize, review.</span>
+        </div>
+    </div>
+</section>
+
+<section class="container how-it-works-detailed">
+    <div class="section-heading">
+        <span>Process</span>
+        <h2>What happens behind the upload button</h2>
+        <p>The flow is structured so the technical model output becomes something a user can understand quickly.</p>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker">1</div>
+            <div class="timeline-content">
+                <h3>Image Upload</h3>
+                <p>The user selects a supported image file. The app checks the file type and size before analysis begins.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker">2</div>
+            <div class="timeline-content">
+                <h3>Input Preparation</h3>
+                <p>The file is safely named, stored in the upload folder, and prepared for the model pipeline.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker">3</div>
+            <div class="timeline-content">
+                <h3>AI Analysis</h3>
+                <p>A semantic segmentation model can examine the image and classify suspicious regions at a pixel level.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker">4</div>
+            <div class="timeline-content">
+                <h3>Mask Generation</h3>
+                <p>The model output becomes a detection map that separates likely tampered areas from the rest of the image.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker">5</div>
+            <div class="timeline-content">
+                <h3>Visualization</h3>
+                <p>Suspicious areas are displayed beside or over the original image so the user can compare the evidence visually.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker">6</div>
+            <div class="timeline-content">
+                <h3>Result Review</h3>
+                <p>The final screen presents the original image, detected image, confidence score, and result message in one place.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="architecture-section">
+        <div class="section-heading compact">
+            <span>Architecture</span>
+            <h2>Simple pipeline, clear output</h2>
+        </div>
+        <div class="architecture-diagram">
+            <div class="tech-box">
+                <h4>Validated Upload</h4>
+                <p>Allowed format and file limit</p>
+            </div>
+            <div class="arrow-horizontal">-&gt;</div>
+            <div class="tech-box">
+                <h4>Model Inference</h4>
+                <p>Segmentation-based analysis</p>
+            </div>
+            <div class="arrow-horizontal">-&gt;</div>
+            <div class="tech-box">
+                <h4>Detection Mask</h4>
+                <p>Suspicious region map</p>
+            </div>
+            <div class="arrow-horizontal">-&gt;</div>
+            <div class="tech-box">
+                <h4>Review Screen</h4>
+                <p>Image, score, and message</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,729 @@
+{% extends "base.html" %}
+
+{% block title %}
+TamperDetect - Detect Image Tampering with AI Precision
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <span class="hero-tag">AI POWERED FORENSICS</span>
+            <h1>
+                Detect Image Tampering<br>
+                <span class="highlight">with AI Precision</span>
+            </h1>
+            <p>Our semantic segmentation model analyzes images and highlights suspicious regions with accuracy.</p>
+        </div>
+    </div>
+</section>
+
+<section class="upload-result-section">
+    <div class="analysis-workspace">
+
+        <div class="workspace-view upload-view is-active" id="uploadView">
+            <div class="upload-zone" id="uploadZone">
+                <svg class="upload-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 18C3.239 18 1 15.761 1 12s2.239-6 6-6h.348a4.5 4.5 0 0 1 8.704 0H17c3.761 0 6 2.239 6 6s-2.239 6-6 6"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+                    <path d="M12 13v6M9 15h6"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+                </svg>
+
+                <h3>Drag & drop your image here</h3>
+                <p>or</p>
+
+                <button type="button"
+                        class="btn btn-browse"
+                        id="browseBtn">
+                    Browse Files
+                </button>
+
+                <input type="file"
+                       id="fileInput"
+                       accept=".jpg,.jpeg,.png,.tif,.tiff,image/jpeg,image/png,image/tiff"
+                       style="display: none;">
+
+                <p class="upload-note">
+                    Supports JPG, JPEG, PNG, TIFF (Max. 10MB)
+                </p>
+            </div>
+        </div>
+
+        <div class="workspace-view analyze-view" id="analyzeView">
+            <div class="analysis-status">
+                <div class="spinner"></div>
+                <h2>Analyzing Image</h2>
+                <p>Please wait while TamperDetect checks suspicious image regions.</p>
+            </div>
+        </div>
+
+        <div class="workspace-view result-view" id="resultView">
+            <div class="result-section" id="resultSection">
+                <div class="result-header">
+                    <div>
+                        <h2>Analysis Result</h2>
+                        <p>Review the original image and detected output.</p>
+                    </div>
+                </div>
+
+                <div class="result-container">
+                    <div class="result-item original-card">
+                        <div class="panel-title">
+                            <h3>Original Image</h3>
+                        </div>
+
+                        <div class="result-preview">
+                            <img id="originalImage"
+                                 alt="Original Image"
+                                 hidden>
+                            <span class="preview-placeholder">
+                                Original preview will appear here
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="result-item detected-card">
+                        <div class="panel-title">
+                            <h3>Detected Output</h3>
+                            <div class="detected-tools">
+                                <div class="view-toggle"
+                                     role="group"
+                                     aria-label="Detected output view">
+                                    <button type="button"
+                                            class="view-toggle-btn"
+                                            id="maskViewBtn">
+                                        Mask
+                                    </button>
+                                    <button type="button"
+                                            class="view-toggle-btn is-active"
+                                            id="overlayViewBtn">
+                                        Overlay
+                                    </button>
+                                </div>
+
+                                <button type="button"
+                                        class="expand-btn"
+                                        id="maximizeDetectedBtn"
+                                        aria-label="Maximize detected output"
+                                        title="Open fullscreen viewer">
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         aria-hidden="true">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"
+                                              stroke="currentColor"
+                                              stroke-width="2"
+                                              stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Expand</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="result-preview">
+                            <img id="detectedImage"
+                                 alt="Detected Output"
+                                 hidden>
+                            <span class="preview-placeholder">
+                                Detected output will appear here
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="verdict-badge" id="verdictBadge" aria-hidden="true">
+                        !
+                    </div>
+                    <div class="verdict-copy">
+                        <p id="resultMessage"
+                           class="result-message">
+                            Upload an image to see tampering results instantly.
+                        </p>
+
+                        <p id="confidenceScore"
+                           class="confidence">
+                            Confidence: --
+                        </p>
+                    </div>
+                    <div class="analysis-complete">
+                        <button type="button"
+                                class="analysis-complete-btn"
+                                id="aiAnalysisTriggerBtn">
+                            View AI Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="uploadAgainBtn">
+                        Upload Again
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            onclick="downloadReport()">
+                        Download Analysis Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="image-viewer"
+     id="detectedViewer"
+     aria-hidden="true">
+    <div class="viewer-shell"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Detected output image viewer">
+        <div class="viewer-toolbar">
+            <div class="viewer-title-block">
+                <h3>Detected Output</h3>
+                <p class="viewer-hint">Scroll on the image to zoom in or out</p>
+            </div>
+            <div class="viewer-actions">
+                <div class="viewer-control-group" aria-label="Zoom controls">
+                    <button type="button"
+                            class="viewer-btn viewer-btn-zoom"
+                            id="zoomOutBtn"
+                            aria-label="Zoom out"
+                            title="Zoom out">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg"
+                             aria-hidden="true">
+                            <path d="M5 12h14"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <span class="zoom-label"
+                          id="zoomLabel">100%</span>
+
+                    <button type="button"
+                            class="viewer-btn viewer-btn-zoom"
+                            id="zoomInBtn"
+                            aria-label="Zoom in"
+                            title="Zoom in">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg"
+                             aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button type="button"
+                        class="viewer-btn viewer-btn-reset"
+                        id="resetZoomBtn"
+                        aria-label="Reset to original size"
+                        title="Reset to original size">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                    <span>Original</span>
+                </button>
+
+                <button type="button"
+                        class="viewer-btn viewer-btn-close"
+                        id="closeViewerBtn"
+                        aria-label="Close viewer"
+                        title="Close viewer">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+                    </svg>
+                    <span>Close</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="viewer-canvas" id="viewerCanvas">
+            <img id="viewerImage"
+                 src=""
+                 alt="Maximized detected output">
+        </div>
+    </div>
+</div>
+
+<div class="ai-analysis-modal" id="aiAnalysisModal" aria-hidden="true">
+    <div class="modal-backdrop" id="aiModalBackdrop"></div>
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="aiAnalysisTitle">
+        <div class="modal-header">
+            <h3 id="aiAnalysisTitle">AI Analysis</h3>
+            <button type="button"
+                    class="modal-close-btn"
+                    id="closeAiModalBtn"
+                    aria-label="Close AI analysis">
+                ×
+            </button>
+        </div>
+        <div class="modal-body">
+            <p class="ai-analysis-text" id="aiAnalysisText">
+                Click the button above to generate a concise AI summary of the image tampering result.
+            </p>
+        </div>
+        <div class="modal-footer">
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="closeAiModalBtnFooter">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2>How It Works</h2>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const csrfToken = '{{ csrf_token() }}';
+const uploadView = document.getElementById('uploadView');
+const analyzeView = document.getElementById('analyzeView');
+const resultView = document.getElementById('resultView');
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const browseBtn = document.getElementById('browseBtn');
+const uploadAgainBtn = document.getElementById('uploadAgainBtn');
+const aiAnalysisTriggerBtn = document.getElementById('aiAnalysisTriggerBtn');
+const aiAnalysisModal = document.getElementById('aiAnalysisModal');
+const aiModalBackdrop = document.getElementById('aiModalBackdrop');
+const closeAiModalBtn = document.getElementById('closeAiModalBtn');
+const closeAiModalBtnFooter = document.getElementById('closeAiModalBtnFooter');
+const aiAnalysisText = document.getElementById('aiAnalysisText');
+const originalImage = document.getElementById('originalImage');
+const detectedImage = document.getElementById('detectedImage');
+const maskViewBtn = document.getElementById('maskViewBtn');
+const overlayViewBtn = document.getElementById('overlayViewBtn');
+const maximizeDetectedBtn = document.getElementById('maximizeDetectedBtn');
+const detectedViewer = document.getElementById('detectedViewer');
+const viewerCanvas = document.getElementById('viewerCanvas');
+const viewerImage = document.getElementById('viewerImage');
+const zoomInBtn = document.getElementById('zoomInBtn');
+const zoomOutBtn = document.getElementById('zoomOutBtn');
+const resetZoomBtn = document.getElementById('resetZoomBtn');
+const closeViewerBtn = document.getElementById('closeViewerBtn');
+const zoomLabel = document.getElementById('zoomLabel');
+const resultSection = document.getElementById('resultSection');
+const MIN_VIEWER_ZOOM = 0.5;
+const MAX_VIEWER_ZOOM = 4;
+let viewerZoom = 1;
+let maskImageUrl = '';
+let overlayImageUrl = '';
+let detectedViewMode = 'overlay';
+let currentAnalysisReport = null;
+
+function setDetectedView(mode) {
+
+    detectedViewMode = mode;
+    maskViewBtn.classList.toggle('is-active', mode === 'mask');
+    overlayViewBtn.classList.toggle('is-active', mode === 'overlay');
+
+    const nextImage = mode === 'mask' ? maskImageUrl : overlayImageUrl;
+
+    if (nextImage) {
+        detectedImage.src = nextImage;
+        detectedImage.hidden = false;
+    }
+}
+
+function showView(viewName) {
+
+    uploadView.classList.toggle('is-active', viewName === 'upload');
+    analyzeView.classList.toggle('is-active', viewName === 'analyze');
+    resultView.classList.toggle('is-active', viewName === 'result');
+    document.body.classList.toggle('analysis-mode', viewName !== 'upload');
+}
+
+browseBtn.addEventListener('click', () => fileInput.click());
+
+uploadZone.addEventListener('dragover', (e) => {
+
+    e.preventDefault();
+    uploadZone.classList.add('dragover');
+});
+
+uploadZone.addEventListener('dragleave', () => {
+
+    uploadZone.classList.remove('dragover');
+});
+
+uploadZone.addEventListener('drop', (e) => {
+
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+
+    const files = e.dataTransfer.files;
+
+    if (files.length) {
+        handleFileUpload(files[0]);
+    }
+});
+
+fileInput.addEventListener('change', (e) => {
+
+    if (e.target.files.length) {
+        handleFileUpload(e.target.files[0]);
+    }
+});
+
+uploadAgainBtn.addEventListener('click', () => {
+
+    resetUpload();
+    showView('upload');
+});
+
+maskViewBtn.addEventListener('click', () => setDetectedView('mask'));
+overlayViewBtn.addEventListener('click', () => setDetectedView('overlay'));
+
+const ALLOWED_UPLOAD_EXTENSIONS = ['jpg', 'jpeg', 'png', 'tif', 'tiff'];
+const ALLOWED_UPLOAD_MIME_TYPES = ['image/jpeg', 'image/png', 'image/tiff'];
+
+function isAllowedUploadFile(file) {
+    const extension = file.name.includes('.')
+        ? file.name.split('.').pop().toLowerCase()
+        : '';
+    return ALLOWED_UPLOAD_EXTENSIONS.includes(extension)
+        || ALLOWED_UPLOAD_MIME_TYPES.includes(file.type);
+}
+
+function handleFileUpload(file) {
+
+    if (!isAllowedUploadFile(file)) {
+        alert('Invalid file type. Allowed: JPG, JPEG, PNG, TIFF');
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+    showView('analyze');
+
+    fetch('{{ url_for("upload_file") }}', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': csrfToken
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.success) {
+            originalImage.src = data.original_image;
+            maskImageUrl = data.mask_image || '';
+            overlayImageUrl = data.overlay_image || data.mask_image || '';
+            currentAnalysisReport = {
+                original_image: data.original_image,
+                mask_image: data.mask_image,
+                overlay_image: data.overlay_image,
+                confidence: Number(data.confidence),
+                suspicious_area: Number(data.suspicious_area || 0),
+                tampering_detected: Boolean(data.tampering_detected),
+                risk_level: data.tampering_detected ? 'High' : 'Low',
+                metadata: data.metadata || {}
+            };
+            originalImage.hidden = false;
+            setDetectedView('overlay');
+
+            resultSection.classList.toggle('is-tampered', Boolean(data.tampering_detected));
+            resultSection.classList.toggle('is-authentic', !Boolean(data.tampering_detected));
+            document.getElementById('resultMessage').textContent = data.tampering_detected
+                ? 'Tampered image detected.'
+                : 'Non tampered image.';
+            const confidenceLabel = data.tampering_detected
+                ? 'Tampering confidence'
+                : 'Authentic confidence';
+            document.getElementById('confidenceScore').textContent =
+                `${confidenceLabel}: ${Number(data.confidence).toFixed(1)}%`;
+
+            showView('result');
+        } else {
+            alert('Error: ' + data.error);
+            showView('upload');
+        }
+    })
+    .catch(error => {
+
+        console.error('Error:', error);
+        alert('Error uploading file');
+        showView('upload');
+    });
+}
+
+function setViewerZoom(nextZoom) {
+
+    viewerZoom = Math.min(Math.max(nextZoom, MIN_VIEWER_ZOOM), MAX_VIEWER_ZOOM);
+    updateViewerZoom();
+}
+
+function updateViewerZoom() {
+
+    viewerImage.style.width = `${viewerZoom * 100}%`;
+    viewerImage.style.maxWidth = viewerZoom === 1 ? '100%' : 'none';
+    viewerImage.style.maxHeight = viewerZoom === 1 ? '100%' : 'none';
+    zoomLabel.textContent = `${Math.round(viewerZoom * 100)}%`;
+    resetZoomBtn.classList.toggle('is-active', viewerZoom !== 1);
+    viewerCanvas.classList.toggle('is-zoomed', viewerZoom > 1);
+    zoomLabel.classList.add('is-updating');
+    window.clearTimeout(zoomLabel._flashTimer);
+    zoomLabel._flashTimer = window.setTimeout(() => {
+        zoomLabel.classList.remove('is-updating');
+    }, 180);
+}
+
+function openDetectedViewer() {
+
+    if (!detectedImage.getAttribute('src')) {
+        alert('Please upload an image first');
+        return;
+    }
+
+    viewerImage.src = detectedImage.src;
+    setViewerZoom(1);
+    detectedViewer.classList.add('is-open');
+    detectedViewer.setAttribute('aria-hidden', 'false');
+}
+
+function closeDetectedViewer() {
+
+    detectedViewer.classList.remove('is-open');
+    detectedViewer.setAttribute('aria-hidden', 'true');
+}
+
+maximizeDetectedBtn.addEventListener('click', openDetectedViewer);
+
+zoomInBtn.addEventListener('click', () => {
+    setViewerZoom(viewerZoom + 0.25);
+});
+
+zoomOutBtn.addEventListener('click', () => {
+    setViewerZoom(viewerZoom - 0.25);
+});
+
+resetZoomBtn.addEventListener('click', () => {
+    setViewerZoom(1);
+});
+
+viewerCanvas.addEventListener('wheel', (event) => {
+
+    if (!detectedViewer.classList.contains('is-open')) {
+        return;
+    }
+
+    event.preventDefault();
+    const zoomFactor = event.deltaY < 0 ? 1.1 : 0.9;
+    setViewerZoom(viewerZoom * zoomFactor);
+}, { passive: false });
+
+closeViewerBtn.addEventListener('click', closeDetectedViewer);
+
+detectedViewer.addEventListener('click', (event) => {
+
+    if (event.target === detectedViewer) {
+        closeDetectedViewer();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+
+    if (event.key === 'Escape' && detectedViewer.classList.contains('is-open')) {
+        closeDetectedViewer();
+    }
+});
+
+function resetUpload() {
+
+    fileInput.value = '';
+    originalImage.removeAttribute('src');
+    detectedImage.removeAttribute('src');
+    maskImageUrl = '';
+    overlayImageUrl = '';
+    setDetectedView('overlay');
+    currentAnalysisReport = null;
+    originalImage.hidden = true;
+    detectedImage.hidden = true;
+
+    document.getElementById('resultMessage').textContent =
+        'Upload an image to see tampering results instantly.';
+    document.getElementById('confidenceScore').textContent = 'Confidence: --';
+    resultSection.classList.remove('is-tampered', 'is-authentic');
+    aiAnalysisModal.classList.remove('is-open');
+    aiAnalysisModal.setAttribute('aria-hidden', 'true');
+    aiAnalysisText.textContent = 'Click the button above to generate a concise AI summary of the image tampering result.';
+}
+
+function openAiAnalysisModal() {
+    aiAnalysisModal.classList.add('is-open');
+    aiAnalysisModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeAiAnalysisModal() {
+    aiAnalysisModal.classList.remove('is-open');
+    aiAnalysisModal.setAttribute('aria-hidden', 'true');
+}
+
+aiAnalysisTriggerBtn.addEventListener('click', () => {
+    if (!currentAnalysisReport) {
+        alert('Please upload and analyze an image first');
+        return;
+    }
+
+    if (currentAnalysisReport.ai_analysis_text) {
+        aiAnalysisText.textContent = currentAnalysisReport.ai_analysis_text;
+        openAiAnalysisModal();
+        return;
+    }
+
+    aiAnalysisTriggerBtn.disabled = true;
+    aiAnalysisTriggerBtn.textContent = 'Generating...';
+    aiAnalysisText.textContent = 'Generating AI analysis...';
+
+    fetch('{{ url_for("ai_analysis") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+        },
+        body: JSON.stringify(currentAnalysisReport)
+    })
+    .then(response => response.json())
+    .then(data => {
+        aiAnalysisTriggerBtn.disabled = false;
+        aiAnalysisTriggerBtn.textContent = 'View AI Analysis';
+
+        if (data.success) {
+            currentAnalysisReport.ai_analysis_text = data.analysis;
+            aiAnalysisText.textContent = data.analysis || 'No AI analysis text was returned.';
+            openAiAnalysisModal();
+        } else {
+            alert('Error generating AI analysis: ' + (data.error || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        aiAnalysisTriggerBtn.disabled = false;
+        aiAnalysisTriggerBtn.textContent = 'View AI Analysis';
+        alert('Error generating AI analysis');
+    });
+});
+
+closeAiModalBtn.addEventListener('click', closeAiAnalysisModal);
+closeAiModalBtnFooter.addEventListener('click', closeAiAnalysisModal);
+aiModalBackdrop.addEventListener('click', closeAiAnalysisModal);
+
+function downloadReport() {
+
+    if (!currentAnalysisReport) {
+        alert('Please upload and analyze an image first');
+        return;
+    }
+
+    const continueDownload = () => {
+        fetch('{{ url_for("download_report") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify(currentAnalysisReport)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Unable to generate PDF report');
+            }
+            return response.blob();
+        })
+        .then(blob => {
+            const link = document.createElement('a');
+
+            link.href = URL.createObjectURL(blob);
+            link.download = "tamperdetect_report.pdf";
+            link.click();
+            URL.revokeObjectURL(link.href);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error generating PDF report');
+        });
+    };
+
+    if (!currentAnalysisReport.ai_analysis_text) {
+        aiAnalysisTriggerBtn.disabled = true;
+        aiAnalysisTriggerBtn.textContent = 'Generating...';
+        aiAnalysisText.textContent = 'Generating AI analysis...';
+
+        fetch('{{ url_for("ai_analysis") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify(currentAnalysisReport)
+        })
+        .then(response => response.json())
+        .then(data => {
+            aiAnalysisTriggerBtn.disabled = false;
+            aiAnalysisTriggerBtn.textContent = 'View AI Analysis';
+
+            if (data.success) {
+                currentAnalysisReport.ai_analysis_text = data.analysis;
+                aiAnalysisText.textContent = data.analysis || 'No AI analysis text was returned.';
+                continueDownload();
+            } else {
+                alert('Error generating AI analysis: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            aiAnalysisTriggerBtn.disabled = false;
+            aiAnalysisTriggerBtn.textContent = 'View AI Analysis';
+            alert('Error generating AI analysis');
+        });
+    } else {
+        continueDownload();
+    }
+}
+</script>
+
+{% endblock %}
